@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Cardfolio for Hearthstone</title>
+  <link rel="stylesheet" href="popup.css">
+  <script type="module" src="popup.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Cardfolio</h1>
+    <p>Hearthstone collection</p>
+  </header>
+  <main>
+    <div class="actions">
+      <button id="download" disabled>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg>
+        Download collection
+      </button>
+      <button id="update" disabled>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4v6h-6m-10 10v-6h6M4 9a8.5 8.5 0 0 1 14-3l2 4M4 14l2 4a8.5 8.5 0 0 0 14-3"/></svg>
+        Check for card database updates
+      </button>
+    </div>
+    <p id="offpage" hidden>Open <a href="https://hsreplay.net/collection/mine/" target="_blank" rel="noreferrer">My Collection<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg></a> on HSReplay to download.</p>
+    <div id="notice" role="status" aria-live="polite" hidden>
+      <span id="message"></span>
+      <button id="reveal" type="button" hidden>Show in folder</button>
+    </div>
+    <fieldset id="preferences" disabled>
+      <legend>Export formats</legend>
+      <div class="formats">
+        <label title="JSON with card names, effects, stats and copy counts"><input type="checkbox" id="json" checked>JSON</label>
+        <label title="Plain text"><input type="checkbox" id="txt">TXT</label>
+        <label title="Markdown"><input type="checkbox" id="md">MD</label>
+        <label title="Spreadsheet-ready CSV"><input type="checkbox" id="csv">CSV</label>
+      </div>
+      <p id="choose" hidden>Choose at least one export format.</p>
+      <label class="option" title="Save space by listing column names once, with one row per card.">
+        Compact JSON for LLMs<input type="checkbox" role="switch" id="compact">
+      </label>
+      <label class="option" title="The unmodified HSReplay response may include account details.">
+        Also save raw HSReplay JSON<input type="checkbox" role="switch" id="raw" aria-describedby="warning">
+      </label>
+      <p id="warning" hidden>Raw JSON may include account details. Review it before sharing.</p>
+      <label class="option" title="When off, Firefox uses its normal download preferences.">
+        Custom destination<input type="checkbox" role="switch" id="custom" aria-controls="saveOptions" aria-describedby="pathHelp">
+      </label>
+      <div id="saveOptions" hidden>
+        <label class="destination" for="destination">
+          <span>Save files to</span>
+          <select id="destination">
+            <option value="ask">Ask where to save</option>
+            <option value="folder">Downloads subfolder</option>
+          </select>
+        </label>
+        <div id="subfolder" hidden>
+          <label for="folder">Subfolder</label>
+          <input type="text" id="folder" value="Hearthstone" placeholder="Hearthstone/Exports" maxlength="160" spellcheck="false" autocomplete="off" aria-describedby="pathHelp">
+        </div>
+      </div>
+      <p id="pathHelp">Using Firefox download settings.</p>
+    </fieldset>
+  </main>
+  <footer>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13c0 1.65 3.58 3 8 3s8-1.35 8-3v-13M4 12c0 1.65 3.58 3 8 3s8-1.35 8-3"/></svg>
+    <div id="database">
+      <strong>HearthstoneJSON</strong>
+      <p id="detail">Checking local storage…</p>
+    </div>
+    <span id="count" hidden></span>
+  </footer>
+</body>
+</html>
