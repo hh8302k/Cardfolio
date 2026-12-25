@@ -2,12 +2,14 @@
   "manifest_version": 3,
   "name": "Cardfolio for Hearthstone",
   "description": "Turn your synced HSReplay collection into readable JSON with English card names, effects, stats and copy counts.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "browser_specific_settings": {
     "gecko": {
       "id": "cardfolio@local.invalid",
       "strict_min_version": "142.0",
-      "data_collection_permissions": { "required": ["none"] }
+      "data_collection_permissions": {
+        "required": ["personallyIdentifyingInfo", "websiteContent", "browsingActivity"]
+      }
     }
   },
   "permissions": ["activeTab", "scripting", "downloads", "storage"],

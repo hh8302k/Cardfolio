@@ -2,7 +2,7 @@
 
 Export a synced HSReplay collection to readable JSON, Markdown, plain text or CSV. Cardfolio matches numeric IDs against the English HearthstoneJSON database in Firefox, including names, card text, stats and counts for each finish.
 
-**Maintenance status — unmaintained.** This repository preserves version 1.0.0. No further releases are planned here. Forks are welcome. See the [MIT license](LICENSE) and [fork instructions](#maintain-a-fork).
+**Maintenance status — unmaintained.** This repository preserves version 1.0.1. No further releases are planned here. Forks are welcome. See the [MIT license](LICENSE) and [fork instructions](#maintain-a-fork).
 
 ![Cardfolio popup with the JSON export selected](docs/popup.png)
 
@@ -27,7 +27,7 @@ The database button works on any tab. It checks the current English [card data](
 
 ## Data and permissions
 
-Cardfolio uses `activeTab` and `scripting` for an on-demand read of the signed-in collection page. It repeats the page's same-origin collection request. It does not store cookies or upload a collection to an external service. The public card database request goes to `api.hearthstonejson.com` without credentials.
+Cardfolio uses `activeTab` and `scripting` for an on-demand read of the signed-in collection page. It repeats the page's same-origin collection request. Version 1.0.1 discloses this request using Firefox's built-in data consent prompt. This covers the HSReplay account identifier, the collection URL and request data, including session cookies that Firefox attaches for HSReplay. See the [privacy policy](PRIVACY.md). It does not store cookies or upload a collection to an external service. The public card database request goes to `api.hearthstonejson.com` without credentials.
 
 Firefox stores the card database in IndexedDB, export preferences in local extension storage, and recent job status in session storage. The downloads permission allows the extension to save files and reveal the first completed download. Avoid committing personal exports or session information.
 
